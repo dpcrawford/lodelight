@@ -9,6 +9,30 @@
 Lodelight: a magnetic building toy. One file, works offline.
 Three.js (MIT) and Rapier (Apache 2.0) are included below under their own licences.
 Both licences can be read in full inside the app under Help.
+
+Lodelight itself:
+
+MIT License
+
+Copyright (c) 2026 MojoNexus, made with Claude (Anthropic)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 -->
 <style>:root{--ink:#1f2c47;--soft:#56637f;--glass:#ffffffd9;--line:#1f2c471f;--go:#2f5bea;--safe:env(safe-area-inset-bottom,0px);font:500 14px/1.35 "Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink)}
 *{box-sizing:border-box;margin:0}
@@ -67,6 +91,7 @@ input{flex:1;min-width:0;font:inherit;font-size:16px;color:inherit;padding:10px 
 #none{color:var(--soft)}
 .wide{width:100%;margin-top:18px;padding:12px;font-weight:600;color:#b51f35;box-shadow:inset 0 0 0 1px #b51f3555}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:9px 16px;margin:6px 0 18px}dt{font-weight:700}dd{color:#3d4a66}
+#credit{margin:14px 0;color:var(--soft)}
 details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer}pre{white-space:pre-wrap;font-size:11px;margin-top:8px;-webkit-user-select:text;user-select:text}
 @media(max-width:640px){
  h1{font-size:16px}h1 svg{width:24px;height:24px}header{left:8px;right:6px}header .text{margin-left:5px;padding:0 10px}header button{min-width:34px}h1{gap:5px;flex-shrink:0}header button{flex-shrink:0}
@@ -224,6 +249,28 @@ h1{cursor:default;transition:filter .3s;touch-action:manipulation;-webkit-tap-hi
     <dt>Look around</dt><dd>Drag the empty table to orbit. Scroll or pinch to zoom. Right-drag or two fingers to slide.</dd>
     <dt>An old saying</dt><dd>“Two storeys up, a golden room, a red hat against the rain. Knock, and the sea will answer.”</dd>
   </dl>
+  <p id="credit">Made by MojoNexus and Claude. Free to use, change and share under the MIT License.</p>
+  <details><summary>Lodelight licence (MIT)</summary><pre>MIT License
+
+Copyright (c) 2026 MojoNexus, made with Claude (Anthropic)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
   <details><summary>Three.js licence (MIT)</summary><pre>The MIT License
 
 Copyright © 2010-2023 three.js authors

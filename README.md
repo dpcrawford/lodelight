@@ -10,4 +10,8 @@ Drag translucent tiles, rods and steel balls together and they click into place.
 
 Made by [MojoNexus](https://github.com/dpcrawford) and Claude (Anthropic).
 
+## License
+
+Free to use, change, share and sell under the [MIT License](LICENSE). Keep the copyright and license notice with any copy.
+
 Lodelight includes Three.js (MIT) and Rapier (Apache 2.0). Their licenses are in the app under Help.
