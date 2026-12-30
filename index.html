@@ -2227,6 +2227,13 @@ function setHover(id, alone) {
   hover = id === null ? null : (alone ? [id] : core.family(id)).slice(0, 80)
   wake(80)
 }
+// while a held piece has a place to go, draw its outline there on top of everything, so a spot seen edge-on or behind other pieces still shows
+const aims = [], aimMat = new THREE.MeshBasicMaterial({ color: '#13224a', transparent: true, opacity: .85, depthTest: false, depthWrite: false, toneMapped: false })
+function drawFit() {
+  const f = drag && !drag.over && drag.fit, L = f ? core.posed(drag.h, f.p.clone().setY(f.p.y + f.lift), f.q).slice(0, 80) : []
+  while (aims.length < L.length) { const m = new THREE.Mesh(extra.square.outline, aimMat); m.renderOrder = 9; scene.add(m); aims.push(m) }
+  aims.forEach((m, i) => { m.visible = i < L.length && SHAPES[L[i].type].kind === 'tile'; if (m.visible) { m.geometry = extra[L[i].type].outline; m.position.copy(L[i].p); m.quaternion.copy(L[i].q) } })
+}
 function drawHover() {
   const L = hover && !drag && (showHover || !ptrs.size) ? hover.filter(i => i !== selected && shown.has(i)) : []
   while (ghosts.length < L.length) { const m = new THREE.Mesh(extra.square.outline, ghostMat); m.renderOrder = 4; scene.add(m); ghosts.push(m) }
@@ -3214,7 +3221,7 @@ function tickFrame(now) {
   }
   renderProbe(now)
   if (probeDirty) wake(300)
-  drawHover(); drawRing()
+  drawHover(); drawFit(); drawRing()
   if (selected !== null && shown.has(selected)) { const g = shown.get(selected).g; marker.visible = true; marker.position.copy(g.position); marker.quaternion.copy(g.quaternion) } else marker.visible = false
   renderLight()
   renderer.render(scene, camera)
