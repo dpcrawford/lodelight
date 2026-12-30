@@ -1,0 +1,31 @@
+{
+  "name": "Lodelight",
+  "short_name": "Lodelight",
+  "description": "A magnetic building toy. Drag see-through tiles, rods and steel balls together and they click into place, then share your build or knock it down. Free, no sign-up.",
+  "id": "/lodelight/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3fa",
+  "theme_color": "#eef3fa",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

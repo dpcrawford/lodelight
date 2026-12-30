@@ -2,9 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#cfdae8">
 <title>Lodelight</title>
+<meta name="description" content="A magnetic building toy. Drag see-through tiles, rods and steel balls together and they click into place, then share your build or knock it down. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lodelight">
+<meta property="og:description" content="A magnetic building toy. Drag see-through tiles, rods and steel balls together and they click into place, then share your build or knock it down. Free, no sign-up.">
+<meta property="og:url" content="https://dpcrawford.github.io/lodelight/">
+<meta property="og:image" content="https://dpcrawford.github.io/lodelight/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lodelight being played">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M3 24 11 7l8 17z' fill='%23ff3b4e' fill-opacity='.78'/%3E%3Cpath d='M11 10h14v14H11z' fill='%233b6bff' fill-opacity='.62'/%3E%3C/svg%3E">
+<script>
+// zoomed: two fingers can move the page on the play area once it is zoomed in. The last part makes this installable from a website.
+(() => {
+  const v = window.visualViewport, root = document.documentElement
+  v?.addEventListener('resize', () => root.classList.toggle('zoomed', v.scale > 1.01))
+  // a box that opens on its main button still shows its top first
+  addEventListener('focusin', e => { const box = e.target.autofocus && e.target.closest('dialog'); if (box && !box.contains(e.relatedTarget)) requestAnimationFrame(() => { box.scrollTop = 0 }) })
+  if (!/^https?:/.test(location.protocol)) return
+  for (const [rel, href] of [['manifest', 'manifest.webmanifest'], ['apple-touch-icon', 'icon-192.png']]) document.head.append(Object.assign(document.createElement('link'), { rel, href }))
+  if (isSecureContext) navigator.serviceWorker?.register('sw.js').catch(() => {})
+})()
+</script>
 <!--
 Lodelight: a magnetic building toy. One file, works offline.
 Three.js (MIT) and Rapier (Apache 2.0) are included below under their own licences.
@@ -173,6 +196,11 @@ body.dark h1,body.dark header button{background:var(--glass)}body.dark h1{border
 @media(max-width:374px){#frame{display:none!important}}
 @media(max-width:374px){header{gap:0;left:5px;right:4px}header button{min-width:31px!important}header .text{padding:0 7px!important;margin-left:3px!important}h1{padding-left:0}body.dark h1{padding:7px 3px}
  #actions{width:calc(100vw - 6px);flex-wrap:wrap}#actions button{flex:1 0 34px;min-width:0;font-size:9.5px;padding-left:0;padding-right:0}}
+
+html{touch-action:manipulation}
+.zoomed #view{touch-action:pinch-zoom}
+.zoomed #bay canvas{touch-action:pinch-zoom}
+header,#top{pointer-events:auto}
 </style>
 </head>
 <body>
